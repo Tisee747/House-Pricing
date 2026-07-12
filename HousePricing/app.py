@@ -2,13 +2,19 @@ import streamlit as st
 import numpy as np
 import pandas as pd
 import joblib
+import os
 
-df = pd.read_csv('Pricing.csv')
+# Get path relative to the directory where this script is located
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+csv_path = os.path.join(BASE_DIR, 'Pricing.csv')
+model_path = os.path.join(BASE_DIR, 'catboost_moodel.joblib')
+
+df = pd.read_csv(csv_path)
 address = df['Address'].unique().tolist()
 df = pd.get_dummies(df, columns=['Address'])
 columns = df.columns
 
-model = joblib.load('catboost_moodel.joblib')
+model = joblib.load(model_path)
 
 def preprocessing(data):
     data = pd.get_dummies(data, columns=['Address'])

@@ -2,6 +2,11 @@ import streamlit as st
 import numpy as np
 import pandas as pd
 import requests
+import os
+
+# Get path relative to this script
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+csv_path = os.path.join(BASE_DIR, 'Pricing.csv')
 
 def predict(Area, Room, Parking, Warehouse, Elevator, Address):
     respon = requests.post("http://127.0.0.1:8000/predict", json={"Area" : Area, "Room" : Room, "Parking" : Parking , "Warehouse" : Warehouse, "Elevator" : Elevator, "Address" : Address})
@@ -10,7 +15,7 @@ def predict(Area, Room, Parking, Warehouse, Elevator, Address):
 
     return Hasil
 
-df = pd.read_csv('Pricing.csv')
+df = pd.read_csv(csv_path)
 address = df['Address'].unique().tolist()
 
 st.title('Prediction of House Price in Iran')

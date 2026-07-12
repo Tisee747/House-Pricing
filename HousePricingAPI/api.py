@@ -7,10 +7,16 @@ import seaborn as sns
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import r2_score
 from catboost import CatBoostRegressor
+import os
+
 app = FastAPI()
 
+# Get path relative to this script
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+csv_path = os.path.join(BASE_DIR, 'Pricing.csv')
+
 # preprocessing data
-df = pd.read_csv('Pricing.csv')
+df = pd.read_csv(csv_path)
 df.drop('Price(USD)', axis=1, inplace=True)
 df = df.drop_duplicates()
 df['Area'] = df['Area'].str.replace(',','')
@@ -42,7 +48,7 @@ cb = CatBoostRegressor(random_state= 1 , iterations= 1000, learning_rate= 0.1)
 cb.fit(X_train, y_train)
 
 
-df1 = pd.read_csv('Pricing.csv')
+df1 = pd.read_csv(csv_path)
 df1 = pd.get_dummies(df1, columns=['Address'])
 columns = df1.columns
 def preprocessing(data):
